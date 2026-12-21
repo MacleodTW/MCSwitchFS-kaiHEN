@@ -7,7 +7,7 @@
 #   ./build.sh release    test build + the release artifact (folder + zip)
 #   ./build.sh check      lint, style and tests
 #   ./build.sh fetch      fetch + verify the pinned kaiHEN release
-#   ./build.sh clean      remove dist/ and .build/
+#   ./build.sh clean      remove dist/, .build/ and bedrop/
 #
 set -eu
 
@@ -26,6 +26,26 @@ ensure_deps() {
     fi
 }
 
+ensure_bedrop() {
+    bedrop_dir="./bedrop"
+    bedrop_repo="https://github.com/falsidge/bedROP.git"
+
+    if [ -f "$bedrop_dir/bedROP/payload/hbui/main.js" ] || \
+       [ -f "$bedrop_dir/payload/hbui/main.js" ] || \
+       [ -f "$bedrop_dir/hbui/main.js" ]; then
+        return 0
+    fi
+
+    echo "bedROP not found - cloning $bedrop_repo to $bedrop_dir"
+
+    if [ -d "$bedrop_dir/.git" ]; then
+        git -C "$bedrop_dir" pull --ff-only
+    else
+        rm -rf "$bedrop_dir"
+        git clone --depth 1 "$bedrop_repo" "$bedrop_dir"
+    fi
+}
+
 test_build() {
     ensure_deps
 
@@ -39,7 +59,14 @@ test_build() {
     node tools/stage-sd.mjs
 
     step "build the persist set (dist/persist/)"
-    node tools/persist-build.mjs
+    ensure_bedrop
+    if [ -f "./bedrop/bedROP/payload/hbui/main.js" ]; then
+        node tools/persist-build.mjs --bedrop ./bedrop/bedROP/payload
+    elif [ -f "./bedrop/payload/hbui/main.js" ]; then
+        node tools/persist-build.mjs --bedrop ./bedrop/payload
+    else
+        node tools/persist-build.mjs --bedrop ./bedrop
+    fi
 
     step "test build complete"
     echo "  dist/core-chain.js  - chain part 1 (network send / save-first gate)"
@@ -51,7 +78,7 @@ release_build() {
     test_build
 
     step "package the release artifact"
-    node tools/package-release.mjs
+    node tools/package-release.mjs --version 0.1.0-20261201.1
 
     step "release ready"
     echo "  upload dist/release/MCSwitchFS-kaiHEN-v*.zip as the release asset"
@@ -72,8 +99,8 @@ case "$mode" in
         node tools/fetch-release.mjs "${@:2}"
         ;;
     clean)
-        rm -rf dist .build
-        echo "removed dist/ and .build/"
+        rm -rf dist .build bedrop
+        echo "removed dist/, .build/ and bedrop/"
         ;;
     *)
         echo "usage: ./build.sh [test|release|check|fetch|clean] [fetch args]" >&2
