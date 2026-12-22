@@ -1,10 +1,10 @@
 {
-  "release": "20261201.1-civswitchfs",
-  "zipName": "kaiHEN-20261201.1.zip",
-  "extractDir": "kaiHEN-20261201.1-civswitchfs",
-  "url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
-  "zipSha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
-  "zipBytes": 20965958,
+  "release": "20261219.1-civswitchfs",
+  "zipName": "kaiHEN-20261219.1.zip",
+  "extractDir": "kaiHEN-20261219.1-civswitchfs",
+  "url": "https://github.com/SeanHeuc/kaihen/releases/download/20261219.1/kaiHEN-20261219.1.zip",
+  "zipSha256": "8ca005f6e496b94eed6293eba591dc8fcd667289fcc6f699f90019db43a3cd68",
+  "zipBytes": 21005617,
   "civswitchOverlay": {
     "zipName": "kaiHEN-20261201-civswitchfs.zip",
     "url": "https://github.com/s8n/CivSwitchFS-kaiHEN/releases/download/20261201/kaiHEN-20261201-civswitchfs.zip",
@@ -12,10 +12,10 @@
     "zipBytes": 21028649
   },
   "upstream": {
-    "release": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
-    "zipName": "kaiHEN-20261201.1.zip",
-    "zipSha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
-    "verified": "Auto-merged official ouncebrew/kaihen 20261201.1 with civswitchfs overlay files from 20261201-civswitchfs"
+    "release": "https://github.com/SeanHeuc/kaihen/releases/tag/20261219.1",
+    "zipName": "kaiHEN-20261219.1.zip",
+    "zipSha256": "8ca005f6e496b94eed6293eba591dc8fcd667289fcc6f699f90019db43a3cd68",
+    "verified": "Auto-merged official ouncebrew/kaihen 20261219.1 with civswitchfs overlay files from 20261201-civswitchfs"
   },
-  "note": "Pinned to official ouncebrew/kaihen 20261201.1 release; fetch-release.mjs overlays kaihen-civswitch.json, payload.js, and bootstrap.bin copy from 20261201-civswitchfs."
+  "note": "Pinned to official SeanHeuc/kaihen 20261219.1 release; fetch-release.mjs overlays kaihen-civswitch.json, payload.js, and bootstrap.bin copy from 20261201-civswitchfs."
 }
